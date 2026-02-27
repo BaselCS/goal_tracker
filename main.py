@@ -32,7 +32,7 @@ def ask_goal():
             subprocess.run(["notify-send", "تم تحديد الهدف", f"هدفك: {goal}"])
 
     except subprocess.CalledProcessError:
-        # في حال ضغط المستخدم على Cancel أو أغلق النافذة
+        # في حال ضغط المستخدم على إلغاء أو أغلق النافذة
         pass
     except Exception as e:
         subprocess.run(["notify-send", "Error", str(e)])
