@@ -2,13 +2,15 @@ import subprocess
 import os
 from datetime import datetime
 
+# تحديد مسار الملف لتخزين الأهداف اليومية
+# المسار التلقائي مسار يمسح تلقائيًا في حال لا تحتاج لحفظ الأهداف 
+file_path = os.path.expanduser("~/.cache/daily_goals.log")
 
 def ask_goal():
-    # النص العربي العادي، Zenity سيتكفل بالباقي
-    prompt_text = "ما هو هدفك للساعتين القادمة؟"
+    prompt_text = "ما هو هدفك لساعة القادمة؟"
     title = "مساعد الإنتاجية"
 
-    # استخدام Zenity لإظهار نافذة إدخال تدعم العربية بوضوح
+    # استخدام  Zenity لإظهار نافذة إدخال تدعم العربية بوضوح
     command = [
         "zenity",
         "--entry",
@@ -18,13 +20,12 @@ def ask_goal():
     ]
 
     try:
-        # تشغيل العملية والحصول على المخرجات
         output = subprocess.check_output(command, stderr=subprocess.STDOUT, text=True)
         goal = output.strip()
 
         if goal:
-            # تسجيل الهدف في ملفك المعتاد
-            log_path = os.path.expanduser("~/.cache/daily_goals.log")
+            # تسجيل الهدف في الملف المقترح
+            log_path = file_path
             with open(log_path, "a", encoding="utf-8") as f:
                 f.write(f"{datetime.now().strftime('%Y-%m-%d %H:%M')}: {goal}\n")
 
