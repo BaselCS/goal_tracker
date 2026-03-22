@@ -53,9 +53,6 @@ Description=Run goal tracker every x hours
 [Timer]
 # التشغيل كل ساعة بعد آخر تفعيل
 OnUnitActiveSec=1h
-# التشغيل بعد دقيقة من تشغيل النظام
-OnBootSec=1min
-
 [Install]
 WantedBy=timers.target
 ```
